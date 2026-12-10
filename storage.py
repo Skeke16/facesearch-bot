@@ -27,10 +27,14 @@ class Store:
             r=con.execute("SELECT embedding FROM people WHERE user_id=? AND consent=1",(user_id,)).fetchone()
             return bool(r and r["embedding"])
     def add_person(self,user_id,embedding,source_path):
-        target=self.photo_dir/f"{user_id}.jpg"; os.replace(source_path,target)
+        # Keep only the embedding; do not retain the uploaded source photograph.
+        try:
+            Path(source_path).unlink(missing_ok=True)
+        except OSError:
+            pass
         vector=np.asarray(embedding,dtype=np.float32)
         with self._connect() as con:
-            con.execute("UPDATE people SET embedding=?,photo_path=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND consent=1",(vector.tobytes(),str(target),user_id))
+            con.execute("UPDATE people SET embedding=?,photo_path=NULL,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND consent=1",(vector.tobytes(),user_id))
     def search(self,embedding,exclude_user_id,limit=5,threshold=0.35):
         q=np.asarray(embedding,dtype=np.float32); results=[]
         with self._connect() as con:
