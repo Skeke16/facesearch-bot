@@ -6,9 +6,9 @@ import cv2
 import numpy as np
 
 
-MODEL_DIR = Path(os.getenv("MODEL_DIR", "/data/models"))
-YUNET_URL = "https://github.com/opencv/opencv_zoo/raw/refs/heads/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
-SFACE_URL = "https://github.com/opencv/opencv_zoo/raw/refs/heads/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx"
+MODEL_DIR = Path(os.getenv("MODEL_DIR", "./data/models"))
+YUNET_URL = "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
+SFACE_URL = "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx"
 
 
 def _get_model(filename: str, url: str) -> str:
