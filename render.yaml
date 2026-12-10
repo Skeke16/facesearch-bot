@@ -1,24 +1,4 @@
-services:
-  - type: worker
-    name: facesearch-bot
-    runtime: docker
-    plan: starter
-    region: frankfurt
-    dockerfilePath: ./Dockerfile
-    disk:
-      name: facesearch-data
-      mountPath: /app/data
-      sizeGB: 1
-    envVars:
-      - key: BOT_TOKEN
-        sync: false
-      - key: ADMIN_IDS
-        value: ""
-      - key: DB_PATH
-        value: /app/data/faces.db
-      - key: PHOTO_DIR
-        value: /app/data/photos
-      - key: MATCH_LIMIT
-        value: "5"
-      - key: MATCH_THRESHOLD
-        value: "0.35"
+# Intentionally no Render resources.
+# Render background workers are paid; this project must remain free.
+# Deploy the polling bot from GitHub using the free FadeHost app plan instead.
+services: []
