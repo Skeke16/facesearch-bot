@@ -42,7 +42,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 BOT_TOKEN="ваш_новый_токен" python bot.py
 ```
-Модели скачиваются автоматически в `MODEL_DIR` (по умолчанию `/data/models`).
+Модели скачиваются автоматически в `MODEL_DIR` (по умолчанию `./data/models`).
 
 ## Лицензии
 Проверьте лицензии OpenCV, YuNet, SFace и зависимостей перед коммерческим использованием.
